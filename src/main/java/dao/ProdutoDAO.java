@@ -106,6 +106,36 @@ public class ProdutoDAO {
             fecharConexoes(conexao, ps, null);
         }
     }
+    public Produto buscarPorId(int id) {
+        String sql = "SELECT * FROM produto WHERE id = ?";
+        Connection conexao = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Produto produtoEncontrado = null;
+
+        try {
+            conexao = new ConexaoBanco().pegarConexao();
+            ps = conexao.prepareStatement(sql);
+
+            ps.setInt(1, id);
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                produtoEncontrado = new Produto();
+                produtoEncontrado.setId(rs.getInt("id"));
+                produtoEncontrado.setNome(rs.getString("nome"));
+                produtoEncontrado.setPreco(rs.getDouble("preco"));
+                produtoEncontrado.setQuantidade(rs.getInt("quantidade"));
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar produto por ID: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            fecharConexoes(conexao, ps, rs);
+        }
+
+        return produtoEncontrado;
+    }
 
     private void fecharConexoes(Connection conexao, PreparedStatement ps, ResultSet rs) {
         try {

@@ -3,38 +3,45 @@
 <html>
 <head>
     <title>Lista de Produtos</title>
-    <style>
-        body { font-family: sans-serif; }
-        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
-        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
-        th { background-color: #f2f2f2; }
-        tr:nth-child(even) { background-color: #f9f9f9; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <h1 style="text-align: center;">Estoque de Produtos</h1>
+<div class="container">
+    <h1>Estoque de Produtos</h1>
+
+    <a href="form-cadastro.jsp" class="button button-add">Adicionar Novo Produto</a>
 
     <table>
         <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Preço</th>
-                <th>Quantidade</th>
-            </tr>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+        </tr>
         </thead>
         <tbody>
-            <c:forEach var="produto" items="${listaDeProdutos}">
-                <tr>
-                    <td>${produto.id}</td>
-                    <td>${produto.nome}</td>
-                    <td>R$ ${produto.preco}</td>
-                    <td>${produto.quantidade}</td>
-                </tr>
-            </c:forEach>
+        <c:forEach var="produto" items="${listaDeProdutos}">
+            <tr>
+                <td>${produto.id}</td>
+                <td>${produto.nome}</td>
+                <td>R$ ${produto.preco}</td>
+                <td>${produto.quantidade}</td>
+                <td>
+                    <a href="produtos?action=edit&id=${produto.id}" class="button button-edit">Editar</a>
+                    <form action="produtos" method="post" style="display:inline; margin-left: 5px;">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="${produto.id}">
+                        <button type="submit" class="button button-delete">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        </c:forEach>
         </tbody>
     </table>
+</div>
 
 </body>
 </html>

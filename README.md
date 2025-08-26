@@ -2,12 +2,20 @@
 
 Este projeto é um sistema de controle de estoque desenvolvido como um projeto de estudo pessoal para aprimorar e demonstrar habilidades em desenvolvimento back-end com a plataforma Java.
 
-Atualmente, a camada de acesso a dados (DAO) já possui a implementação completa do CRUD (Create, Read, Update, Delete). A interface web está em desenvolvimento, com a funcionalidade de listagem de produtos (Read) já implementada e visível.
+O sistema implementa as quatro operações fundamentais de um CRUD (Create, Read, Update, Delete) para produtos. O código foi construído com foco em boas práticas, como a separação de responsabilidades em camadas (MVC e DAO), o uso de um filtro para controle de codificação de caracteres e a refatoração do código para maior clareza e manutenção.
+
+##  Funcionalidades
+
+- [x] **Listagem (Read):** Exibe todos os produtos do estoque em uma tabela.
+- [x] **Cadastro (Create):** Permite a adição de novos produtos através de um formulário web.
+- [x] **Edição (Update):** Permite a alteração dos dados de um produto existente.
+- [x] **Exclusão (Delete):** Permite a remoção de um produto do estoque.
+- [x] **Front-end Organizado:** O CSS da aplicação foi externalizado para um arquivo separado, seguindo as melhores práticas.
 
 ## Tecnologias
 
 * **Linguagem:** Java
-* **Back-end:** Servlets, JSP, JSTL
+* **Back-end:** Servlets, JSP, JSTL, Filters
 * **Banco de Dados:** MySQL com JDBC
 * **Build & Dependências:** Apache Maven
 * **Servidor:** Apache Tomcat (via `tomcat7-maven-plugin`)
@@ -24,7 +32,7 @@ Atualmente, a camada de acesso a dados (DAO) já possui a implementação comple
 
 1.  **Clone o repositório:**
     ```bash
-    git clone https://github.com/lakkah/controle-estoque-web.git
+    git clone https://github.com/lakkah/sistema-estoque.git 
     ```
 
 2.  **Configure o Banco de Dados:**
@@ -48,17 +56,17 @@ Atualmente, a camada de acesso a dados (DAO) já possui a implementação comple
         ```
 
 4.  **Acesse no Navegador:**
-    * A aplicação estará disponível em `http://localhost:8080/controle-estoque-web`
-    * Para ver a lista de produtos, acesse: `http://localhost:8080/controle-estoque-web/listar-produtos`
+    * A aplicação estará disponível em `http://localhost:8080/sistema-estoque` (Note que mudei o `path` aqui para corresponder ao nome do repositório, veja a dica abaixo).
 
-## Próximos Passos
+##  Próximos Passos
 
-O roadmap foca na construção da interface web (Servlets e JSPs) para expor as funcionalidades de Create, Update e Delete que já existem no back-end:
-* Implementação do formulário e da lógica para **cadastrar** novos produtos.
-* Desenvolvimento da funcionalidade de **editar** produtos existentes.
-* Finalização com a funcionalidade de **excluir** um produto.
+O roadmap para futuras versões inclui:
+* Implementar um campo de busca para filtrar produtos por nome.
+* Adicionar validação de formulário no lado do servidor para maior segurança.
+* Refatorar a atualização da tabela para usar AJAX, proporcionando uma experiência mais fluida para o usuário.
+* Adicionar um sistema de categorias para os produtos.
 
-## Autor
+##  Autor
 
 **Marcos Lacaille**
 * [LinkedIn](https://www.linkedin.com/in/marcoslacaille/)
